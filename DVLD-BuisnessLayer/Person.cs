@@ -18,13 +18,14 @@ namespace DVLD_BuisnessLayer
         public string Email { get; set; }
         public int CountryId { get; set; }
         public string ImageUrl { get; set; }
+        public char Gender { get; set; }
         public enMode Mode { get; set; } = enMode.AddNewMode;
 
         public Person() { }
 
         private Person(int personId, int nationalId, string firstName, string secondName
             , string thirdName, string lastName, DateTime birthDate
-            , string address, string email, int countryId, string imageUrl)
+            , string address, string email, int countryId, string imageUrl, char gender)
         {
             PersonId = personId;
             NationalId = nationalId;
@@ -37,6 +38,7 @@ namespace DVLD_BuisnessLayer
             Email = email;
             CountryId = countryId;
             ImageUrl = imageUrl;
+            Gender = gender;
 
             Mode = enMode.UpdateMode;
         }
@@ -47,14 +49,14 @@ namespace DVLD_BuisnessLayer
             string firstname = "", secondname = ""
                 , thirdname = "", lastName = ""
                 , address = "", email = "", imageurl = "";
-
+            char gender = 'F';
             DateTime birthDate = DateTime.MinValue;
             if (DAO_Person.GetPersonByNationalId(ref personid, NationalId, ref firstname
                 , ref secondname, ref thirdname, ref lastName, ref birthDate, ref address
-                , ref email, ref countryid, ref imageurl))
+                , ref email, ref countryid, ref imageurl, ref gender))
             {
                 return new Person(personid, NationalId, firstname, secondname, thirdname
-                    , lastName, birthDate, address, email, countryid, imageurl);
+                    , lastName, birthDate, address, email, countryid, imageurl, gender);
             }
             return null;
         }
@@ -62,7 +64,7 @@ namespace DVLD_BuisnessLayer
         {
             int NewId = DAO_Person.AddPerson(NationalId, FirstName, SecondName
                 , ThirdName, LastName, BirthDate, Address, Email
-                , CountryId, ImageUrl);
+                , CountryId, ImageUrl, Gender);
             if (NewId > 0)
             {
                 PersonId = NewId;
@@ -74,7 +76,7 @@ namespace DVLD_BuisnessLayer
         {
             return DAO_Person.UpdatePerson(PersonId, NationalId, FirstName
                 , SecondName, ThirdName, LastName, BirthDate, Address
-                , Email, CountryId, ImageUrl);
+                , Email, CountryId, ImageUrl, Gender);
         }
         public bool SaveChanges()
         {

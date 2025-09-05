@@ -9,7 +9,7 @@ namespace DVLD_DataLayer
         public static bool GetPersonByNationalId(ref int PersonId, int NationalId
             , ref string FirstName, ref string SecondName, ref string ThirdName
             , ref string LastName, ref DateTime BirthDate, ref string Address
-            , ref string Email, ref int CountryId, ref string ImageUrl)
+            , ref string Email, ref int CountryId, ref string ImageUrl, ref char Gender)
         {
             bool IsFound = false;
 
@@ -38,6 +38,7 @@ namespace DVLD_DataLayer
                     Email = (string)reader["email"];
                     CountryId = (int)reader["country_id"];
                     ImageUrl = (string)reader["image_url"];
+                    Gender = (char)reader["gender"];
                 }
 
                 connection.Close();
@@ -53,7 +54,7 @@ namespace DVLD_DataLayer
         public static int AddPerson(int NationalId, string FirstName
             , string SecondName, string ThirdName
             , string LastName, DateTime BirthDate, string Address
-            , string Email, int CountryId, string ImageUrl)
+            , string Email, int CountryId, string ImageUrl, char Gender)
         {
             int personId = -1;
 
@@ -80,6 +81,7 @@ namespace DVLD_DataLayer
                 command.Parameters.AddWithValue("@ImageUrl", ImageUrl);
             else
                 command.Parameters.AddWithValue("@ImageUrl", DBNull.Value);
+            command.Parameters.AddWithValue("@Gender", Gender);
 
             try
             {
@@ -102,7 +104,7 @@ namespace DVLD_DataLayer
         public static bool UpdatePerson(int PersonId, int NationalId, string FirstName
             , string SecondName, string ThirdName
             , string LastName, DateTime BirthDate, string Address
-            , string Email, int CountryId, string ImageUrl)
+            , string Email, int CountryId, string ImageUrl, char Gender)
         {
             bool isUpdated = false;
 
@@ -111,7 +113,7 @@ namespace DVLD_DataLayer
             string query = @"UPDATE person SET first_name = @FirstName
         , second_name = @SecondName, third_name= @ThirdName, last_name= @Last_Name
         , birth_date = @BirthDate, address = @Address, email = @Email
-        , country_id = @CountryId, image_url= @ImageUrl";
+        , country_id = @CountryId, image_url= @ImageUrl, gender= @Gender";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -128,6 +130,8 @@ namespace DVLD_DataLayer
                 command.Parameters.AddWithValue("@ImageUrl", ImageUrl);
             else
                 command.Parameters.AddWithValue("@ImageUrl", DBNull.Value);
+
+            command.Parameters.AddWithValue("@Gender", Gender);
 
             try
             {
