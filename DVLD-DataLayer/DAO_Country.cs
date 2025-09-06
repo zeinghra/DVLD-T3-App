@@ -7,7 +7,7 @@ namespace DVLD_DataLayer
     {
         public static bool GetCountryById(int CountryId, ref string CountryName)
         {
-            bool operation_succesfull = false;
+            bool IsFound = false;
             SqlConnection connection = new SqlConnection(AccessSettings.ConnectionString);
             string query = "SELECT country_name from Countries WHERE country_id =@CountryId";
             SqlCommand command = new SqlCommand(query, connection);
@@ -21,7 +21,7 @@ namespace DVLD_DataLayer
                 if (result != null && result.ToString() != string.Empty)
                 {
                     CountryName = (string)result;
-                    operation_succesfull = true;
+                    IsFound = true;
                     connection.Close();
                 }
             }
@@ -29,12 +29,12 @@ namespace DVLD_DataLayer
             {
                 connection.Close();
             }
-            return operation_succesfull;
+            return IsFound;
         }
 
         public static bool GetCountryByName(ref int CountryId, string CountryName)
         {
-            bool operation_succesfull = false;
+            bool IsFound = false;
             SqlConnection connection = new SqlConnection(AccessSettings.ConnectionString);
             string query = "SELECT country_id from Countries WHERE country_name =@CountryName";
             SqlCommand command = new SqlCommand(query, connection);
@@ -48,7 +48,7 @@ namespace DVLD_DataLayer
                 if (result != null && int.TryParse(result.ToString(), out int returnedId))
                 {
                     CountryId = returnedId;
-                    operation_succesfull = true;
+                    IsFound = true;
                     connection.Close();
                 }
             }
@@ -56,7 +56,7 @@ namespace DVLD_DataLayer
             {
                 connection.Close();
             }
-            return operation_succesfull;
+            return IsFound;
         }
 
         public static DataTable GetAllCountries()
