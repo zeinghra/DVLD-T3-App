@@ -9,15 +9,16 @@ namespace DVLD_DataLayer
         public static bool GetPersonByNationalId(ref int PersonId, int NationalId
             , ref string FirstName, ref string SecondName, ref string ThirdName
             , ref string LastName, ref DateTime BirthDate, ref string Address
-            , ref string Email, ref int CountryId, ref string ImageUrl, ref char Gender)
+            , ref string Email, ref int CountryId, ref string ImageUrl
+            , ref char Gender, ref string Phone)
         {
             bool IsFound = false;
 
             SqlConnection connection = new SqlConnection(AccessSettings.ConnectionString);
-            string query = "SELECT * FROM person WHERE person_id = @PersonId";
+            string query = "SELECT * FROM person WHERE national_id = @NationalId";
             SqlCommand command = new SqlCommand(query, connection);
 
-            command.Parameters.AddWithValue("@PersonId", PersonId);
+            command.Parameters.AddWithValue("@NationalId", NationalId);
 
             try
             {
@@ -37,8 +38,11 @@ namespace DVLD_DataLayer
                     Address = (string)reader["address"];
                     Email = (string)reader["email"];
                     CountryId = (int)reader["country_id"];
-                    ImageUrl = (string)reader["image_url"];
-                    Gender = (char)reader["gender"];
+                    if (reader["image_url"] != DBNull.Value)
+                        ImageUrl = (string)reader["image_url"];
+                    if (Char.TryParse((string)reader["gender"], out char gender))
+                        Gender = gender;
+                    Phone = (string)reader["phone"];
                 }
 
                 connection.Close();
@@ -54,16 +58,17 @@ namespace DVLD_DataLayer
         public static int AddPerson(int NationalId, string FirstName
             , string SecondName, string ThirdName
             , string LastName, DateTime BirthDate, string Address
-            , string Email, int CountryId, string ImageUrl, char Gender)
+            , string Email, int CountryId, string ImageUrl
+            , char Gender, string Phone)
         {
             int personId = -1;
 
             SqlConnection connection = new SqlConnection(AccessSettings.ConnectionString);
 
             string query = @"INSERT INTO person (national_id, first_name, second_name
-            , third_name, last_name, birth_date, address, email, country_id, image_url)
+            , third_name, last_name, birth_date, address, email, country_id, image_url, gender, phone)
             VALUES (@NationalId, @FirstName, @SecondName, @ThirdName, @LastName,
-            @BirthDate, @Address, @Email, @CountryId, @ImageUrl);
+            @BirthDate, @Address, @Email, @CountryId, @ImageUrl, @Gender, @Phone);
             SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
@@ -82,6 +87,7 @@ namespace DVLD_DataLayer
             else
                 command.Parameters.AddWithValue("@ImageUrl", DBNull.Value);
             command.Parameters.AddWithValue("@Gender", Gender);
+            command.Parameters.AddWithValue("@Phone", Phone);
 
             try
             {
@@ -104,7 +110,8 @@ namespace DVLD_DataLayer
         public static bool UpdatePerson(int PersonId, int NationalId, string FirstName
             , string SecondName, string ThirdName
             , string LastName, DateTime BirthDate, string Address
-            , string Email, int CountryId, string ImageUrl, char Gender)
+            , string Email, int CountryId, string ImageUrl
+            , char Gender, string Phone)
         {
             bool isUpdated = false;
 
@@ -113,7 +120,7 @@ namespace DVLD_DataLayer
             string query = @"UPDATE person SET first_name = @FirstName
         , second_name = @SecondName, third_name= @ThirdName, last_name= @Last_Name
         , birth_date = @BirthDate, address = @Address, email = @Email
-        , country_id = @CountryId, image_url= @ImageUrl, gender= @Gender";
+        , country_id = @CountryId, image_url= @ImageUrl, gender= @Gender, phone = @Phone";
 
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -132,6 +139,7 @@ namespace DVLD_DataLayer
                 command.Parameters.AddWithValue("@ImageUrl", DBNull.Value);
 
             command.Parameters.AddWithValue("@Gender", Gender);
+            command.Parameters.AddWithValue("@Phone", Phone);
 
             try
             {
