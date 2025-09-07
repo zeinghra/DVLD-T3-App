@@ -76,7 +76,7 @@ namespace DVLD_DataLayer
             command.Parameters.AddWithValue("@NationalId", NationalId);
             command.Parameters.AddWithValue("@FirstName", FirstName);
             command.Parameters.AddWithValue("@SecondName", SecondName);
-            command.Parameters.AddWithValue("@ThridName", ThirdName);
+            command.Parameters.AddWithValue("@ThirdName", ThirdName);
             command.Parameters.AddWithValue("@LastName", LastName);
             command.Parameters.AddWithValue("@BirthDate", BirthDate);
             command.Parameters.AddWithValue("@Address", Address);

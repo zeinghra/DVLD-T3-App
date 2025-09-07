@@ -13,7 +13,6 @@ namespace DVLD_BuisnessLayer
             CountryId = countryId;
             CountryName = countryName;
         }
-
         public static Country GetCountryByName(string CountryName)
         {
             int countryId = 0;
@@ -34,11 +33,9 @@ namespace DVLD_BuisnessLayer
             }
             return null;
         }
-
         public static DataTable GetAllCountries()
         {
             return DAO_Country.GetAllCountries();
         }
-
     }
 }
